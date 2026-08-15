@@ -1,0 +1,20 @@
+{
+  "name": "devflow-task-platform",
+  "version": "1.0.0",
+  "description": "Full-Stack Collaborative Project and Task Management Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.4.0"
+  },
+  "keywords": ["mern", "react", "nodejs", "mongodb", "kanban", "productivity"],
+  "author": "Vedprakash Meena",
+  "license": "MIT"
+}
