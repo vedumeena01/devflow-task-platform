@@ -99,6 +99,10 @@ app.delete('/api/tasks/:id', (req, res) => {
   res.json({ success: true, message: 'Task deleted successfully' });
 });
 
-app.listen(PORT, () => {
-  console.log(`[DEVFLOW SERVER] Running at http://localhost:${PORT}`);
-});
+if (process.env.NODE_ENV !== 'test') {
+  app.listen(PORT, () => {
+    console.log(`[DEVFLOW SERVER] Running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;

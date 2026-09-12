@@ -1,32 +1,43 @@
 # ⚡ DevFlow — Full-Stack Collaborative Project & Task Platform
 
-[![React](https://img.shields.io/badge/Frontend-React.js-61DAFB.svg?logo=react)](https://reactjs.org/)
-[![Node.js](https://img.shields.io/badge/Backend-Node.js-339933.svg?logo=node.js)](https://nodejs.org/)
-[![Express](https://img.shields.io/badge/Server-Express.js-000000.svg)](https://expressjs.com/)
-[![MongoDB](https://img.shields.io/badge/Database-MongoDB%20Atlas-47A248.svg?logo=mongodb)](https://www.mongodb.com/)
+[![DevFlow CI](https://github.com/vedumeena01/devflow-task-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/vedumeena01/devflow-task-platform/actions)
+[![Node.js](https://img.shields.io/badge/Backend-Node.js_18%2B-339933.svg?logo=node.js)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/Server-Express.js_4.19-000000.svg)](https://expressjs.com/)
+[![Database](https://img.shields.io/badge/Database-MongoDB%20Atlas-47A248.svg?logo=mongodb)](https://www.mongodb.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-A production-ready full-stack collaborative project and task management application featuring **JWT authentication**, role-based workspace permissions, RESTful API architecture, and an interactive Kanban board interface.
+A production-ready full-stack collaborative project and task management application featuring **JWT authentication**, role-based workspace permissions, RESTful API architecture, automated CI/CD pipelines, and an interactive Kanban board interface.
 
 ---
 
 ## ✨ Features
 
-- 🔐 **Secure Authentication:** JWT (JSON Web Token) authentication with bcrypt password hashing.
-- 📋 **Interactive Kanban Board:** Real-time drag-and-drop task status updates (Todo, In Progress, Review, Completed).
-- 🏷️ **Multi-Criteria Filtering & Search:** Filter by priority (Low, Medium, High, Critical), tags, and deadlines.
-- 🚀 **RESTful API Backend:** 15+ robust endpoints built on Express.js with payload validation and centralized error handling.
-- 📊 **Analytics Dashboard:** Task completion velocity charts and user workload heatmaps.
-- ⚡ **Optimized Performance:** Sub-second First Contentful Paint with Lighthouse score of 95+.
+- 🔐 **Secure Authentication:** Stateless JWT (JSON Web Token) authentication with bearer authorization header verification.
+- 📋 **Interactive Kanban Board:** Real-time drag-and-drop task status updates (`TODO`, `IN_PROGRESS`, `REVIEW`, `COMPLETED`).
+- 🏷️ **Multi-Criteria Filtering & Search:** Filter tasks dynamically by priority (`LOW`, `MEDIUM`, `HIGH`, `CRITICAL`), status, and fuzzy title search.
+- 🚀 **RESTful API Backend:** Modular Express.js backend with payload validation, in-memory fallback, and centralized error handling.
+- 🧪 **Automated Testing & CI/CD:** Comprehensive integration test suite executed on Node 18, 20, and 22 via GitHub Actions.
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Frontend:** React.js, Tailwind CSS, Lucide Icons, Axios
-- **Backend:** Node.js, Express.js, JWT, CORS, Dotenv
-- **Database:** MongoDB Atlas / Mongoose ORM
-- **Testing & Tools:** Postman, VS Code, Git/GitHub
+- **Frontend:** React.js, Tailwind CSS, Lucide Icons, Fetch/Axios
+- **Backend:** Node.js, Express.js, JWT (`jsonwebtoken`), CORS, Dotenv
+- **Database:** MongoDB Atlas / Mongoose ORM (with in-memory persistence fallback)
+- **CI / Testing:** GitHub Actions, Node.js Native Test Runner (`node:test`, `node:assert`)
+
+---
+
+## 📡 API Reference & Endpoints
+
+| Method | Endpoint | Description | Auth Required |
+| :--- | :--- | :--- | :---: |
+| `POST` | `/api/auth/login` | Authenticate user & issue JWT Bearer token | No |
+| `GET` | `/api/tasks` | Fetch tasks (Supports `?status=`, `?priority=`, `?search=`) | Optional |
+| `POST` | `/api/tasks` | Create a new task with priority & category | Yes |
+| `PATCH` | `/api/tasks/:id` | Update task status or priority (drag & drop) | Yes |
+| `DELETE` | `/api/tasks/:id` | Remove task by ID | Yes |
 
 ---
 
@@ -34,7 +45,7 @@ A production-ready full-stack collaborative project and task management applicat
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/YOUR_USERNAME/devflow-task-platform.git
+git clone https://github.com/vedumeena01/devflow-task-platform.git
 cd devflow-task-platform
 ```
 
@@ -44,22 +55,37 @@ npm install
 ```
 
 ### 3. Setup Environment Variables
-Create a `.env` file in the root directory:
+Copy `.env.example` to `.env`:
+```bash
+cp .env.example .env
+```
+Default config:
 ```env
 PORT=5000
 MONGODB_URI=mongodb://localhost:27017/devflow
-JWT_SECRET=your_super_secret_jwt_key
+JWT_SECRET=devflow_jwt_production_secret_key_change_in_prod
 ```
 
-### 4. Run the Application
+### 4. Run Automated Tests
+```bash
+npm test
+```
+
+### 5. Start the Application
 ```bash
 # Start backend server
-node server.js
+npm start
+
+# Or with live reload
+npm run dev
 ```
 
-Open `http://localhost:5000` in your browser!
+Visit `http://localhost:5000` in your browser!
 
 ---
+
+## 👤 Author
+- **Vedprakash Meena** ([@vedumeena01](https://github.com/vedumeena01))
 
 ## 📜 License
 Distributed under the MIT License.
