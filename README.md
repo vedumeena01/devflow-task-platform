@@ -1,6 +1,5 @@
 # ⚡ DevFlow — Full-Stack Collaborative Project & Task Platform
 
-[![DevFlow CI](https://github.com/vedumeena01/devflow-task-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/vedumeena01/devflow-task-platform/actions)
 [![Node.js](https://img.shields.io/badge/Backend-Node.js_18%2B-339933.svg?logo=node.js)](https://nodejs.org/)
 [![Express](https://img.shields.io/badge/Server-Express.js_4.19-000000.svg)](https://expressjs.com/)
 [![Database](https://img.shields.io/badge/Database-MongoDB%20Atlas-47A248.svg?logo=mongodb)](https://www.mongodb.com/)
